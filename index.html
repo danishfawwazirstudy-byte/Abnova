@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#112D4E">
+  <meta name="description" content="ABNOVA — Technology. Lifestyle. Everyday.">
+  <title>ABNOVA — A New Way Forward</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#" class="brand" aria-label="ABNOVA Home">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">ABNOVA</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+        </button>
+
+        <button class="cart-button" id="openCart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"></path>
+            <circle cx="10" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+          </svg>
+          <span>Bag</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container search-inner">
+        <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+        <button id="closeSearch" class="text-button" type="button">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">WELCOME TO ABNOVA</span>
+          <h1>A New Way<br>Forward<span>.</span></h1>
+          <p>
+            Discover thoughtfully selected technology and everyday essentials
+            designed to move with you.
+          </p>
+          <a href="#products" class="primary-button">Explore Products <span>→</span></a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-logo">A</div>
+          <span class="hero-caption">TECHNOLOGY. LIFESTYLE.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOUCHER ANNOUNCEMENT -->
+    <section class="container promo-section" aria-label="Special voucher promotion">
+      <div class="promo-content">
+        <span class="promo-label">SPECIAL OFFER</span>
+        <h2>Enjoy 10% OFF Your Purchase!</h2>
+        <p>Use our exclusive voucher and save more on your next order.</p>
+
+        <div class="promo-code">
+          <div class="promo-code-info">
+            <span>YOUR VOUCHER CODE</span>
+            <strong>HEMAT10</strong>
+          </div>
+          <button type="button" id="copyVoucherBtn">Copy Code</button>
+        </div>
+
+        <small>
+          Minimum purchase Rp200.000 · Maximum discount Rp50.000
+        </small>
+      </div>
+
+      <div class="promo-decoration" aria-hidden="true">
+        <strong>10%</strong>
+        <span>OFF</span>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefits-grid">
+        <div class="benefit">
+          <span class="benefit-icon">◇</span>
+          <div><strong>Curated Products</strong><small>Selected for everyday life</small></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">↗</span>
+          <div><strong>Great Value</strong><small>More value in every purchase</small></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          <div><strong>Easy Shopping</strong><small>A simple shopping experience</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section section-padding" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">OUR COLLECTION</span>
+            <h2>Find Your Everyday Essentials.</h2>
+            <p>Explore our selection of technology and lifestyle products.</p>
+          </div>
+
+          <label class="sort-control">
+            <span>Sort by</span>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-list" id="categoryFilters">
+          <button class="filter-button active" data-category="All">All Products</button>
+          <button class="filter-button" data-category="Electronics">Electronics</button>
+          <button class="filter-button" data-category="Accessories">Accessories</button>
+          <button class="filter-button" data-category="Books">Books</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <p class="empty-products" id="emptyProducts" hidden>No products found.</p>
+      </div>
+    </section>
+
+    <section class="about-section section-padding" id="about">
+      <div class="container about-content">
+        <span class="eyebrow">WHO WE ARE</span>
+        <h2>Technology. Lifestyle. Everyday.</h2>
+        <p>
+          ABNOVA is built around a simple idea: everyday products should be
+          useful, accessible, and thoughtfully selected.
+        </p>
+        <span class="about-tagline">Founded by Abi &amp; Danish</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#" class="brand footer-brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">ABNOVA</span>
+      </a>
+      <p>© <span id="currentYear"></span> ABNOVA. A New Way Forward.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- CART OVERLAY -->
+  <div class="overlay" id="cartOverlay" hidden></div>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h2>Your Shopping Bag</h2>
+      </div>
+      <button class="close-button" id="closeCart" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-empty" id="cartEmpty">
+      <div class="empty-bag">◇</div>
+      <h3>Your bag is empty</h3>
+      <p>Discover something you'll love.</p>
+      <button class="primary-button" id="continueShopping">Explore Products</button>
+    </div>
+
+    <div class="cart-bottom" id="cartBottom">
+      <div class="voucher-input">
+        <label for="voucherInput">Have a voucher?</label>
+        <div class="voucher-entry">
+          <input id="voucherInput" type="text" placeholder="Enter HEMAT10" autocomplete="off">
+          <button id="applyVoucherBtn" type="button">Apply</button>
+        </div>
+        <p id="voucherMessage" class="voucher-message" aria-live="polite"></p>
+      </div>
+
+      <div class="price-summary">
+        <div><span>Subtotal</span><strong id="subtotalValue">Rp0</strong></div>
+        <div><span>Product discounts</span><strong id="productDiscountValue">-Rp0</strong></div>
+        <div id="voucherSummaryRow" hidden><span>Voucher discount</span><strong id="voucherDiscountValue">-Rp0</strong></div>
+        <div><span>Shipping</span><strong id="shippingValue">Rp15.000</strong></div>
+        <div class="total-row"><span>Total</span><strong id="totalValue">Rp0</strong></div>
+        <p id="shippingNote" class="shipping-note"></p>
+        <p id="cashbackNote" class="cashback-note"></p>
+      </div>
+
+      <button class="checkout-button" id="checkoutBtn" type="button">Continue to Checkout</button>
+      <p class="secure-note">This is a demo checkout. No real payment will be processed.</p>
+    </div>
+  </aside>
+
+  <!-- PRODUCT VARIANT MODAL -->
+  <div class="modal-backdrop" id="variantModal" hidden>
+    <section class="modal-dialog variant-dialog" role="dialog" aria-modal="true" aria-labelledby="variantTitle">
+      <button class="close-button modal-close" id="closeVariant" aria-label="Close">×</button>
+      <span class="eyebrow">CHOOSE YOUR OPTION</span>
+      <h2 id="variantTitle">Select a color</h2>
+      <p id="variantProductName" class="muted-text"></p>
+      <div class="variant-options" id="variantOptions"></div>
+      <button class="checkout-button" id="confirmVariant" type="button" disabled>Add to Bag</button>
+    </section>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <section class="modal-dialog checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="close-button modal-close" id="closeCheckout" aria-label="Close">×</button>
+      <span class="eyebrow">ORDER SUMMARY</span>
+      <h2 id="checkoutTitle">You're almost there!</h2>
+      <p class="muted-text">Review your demo order below.</p>
+      <div id="checkoutSummary" class="checkout-summary"></div>
+      <button class="checkout-button" id="finishCheckout" type="button">Complete Demo Order</button>
+      <p class="secure-note">Demo only — no payment or real order will be created.</p>
+    </section>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
